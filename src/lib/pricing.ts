@@ -48,4 +48,3 @@ export async function getPrices(
 
   return defaultPrices
 }
-{"bytes_in":1549,"bytes_out":1549,"ratio":0,"basis":"inferred","token_count_basis":"unavailable","note":"engine unavailable; passthrough — run `caveman setup`"}

@@ -231,4 +231,3 @@ To improve this website:
 ---
 
 **Built with ❤️ for better healthcare accessibility**
-{"bytes_in":7429,"bytes_out":7429,"ratio":0,"basis":"inferred","token_count_basis":"unavailable","note":"engine unavailable; passthrough — run `caveman setup`"}

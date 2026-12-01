@@ -48,4 +48,3 @@ test('uses both defaults without a URL or when the CSV is unavailable', async ()
   assert.deepEqual(await getPrices(url, async () => new Response('', { status: 503 })), defaults)
   assert.deepEqual(await getPrices(url, async () => { throw new Error('offline') }), defaults)
 })
-{"bytes_in":2266,"bytes_out":2266,"ratio":0,"basis":"inferred","token_count_basis":"unavailable","note":"engine unavailable; passthrough — run `caveman setup`"}

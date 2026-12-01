@@ -151,4 +151,3 @@ export default async function PricingSection() {
     </section>
   )
 }
-{"bytes_in":6875,"bytes_out":6875,"ratio":0,"basis":"inferred","token_count_basis":"unavailable","note":"engine unavailable; passthrough — run `caveman setup`"}
