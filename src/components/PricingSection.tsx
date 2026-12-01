@@ -5,7 +5,7 @@ import { Calendar, Check, Mail, Phone } from 'lucide-react'
 const pricingPlans = [
   {
     name: 'Diagnoza startowa',
-    price: '220 zł',
+    price: '250 zł',
     duration: '45 minut',
     description: 'Kompleksowa ocena funkcjonalna i mapa priorytetów terapeutycznych.',
     features: [
@@ -18,7 +18,7 @@ const pricingPlans = [
   },
   {
     name: 'Sesja terapeutyczna',
-    price: '220 zł',
+    price: '250 zł',
     duration: '45 minut',
     description: 'Połączenie terapii manualnej, neuromobilizacji i treningu medycznego.',
     features: [
