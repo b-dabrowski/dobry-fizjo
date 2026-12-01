@@ -1,11 +1,9 @@
-'use client'
-
-import { Calendar, Check, Mail, Phone } from 'lucide-react'
+import { Calendar, Check, Phone } from 'lucide-react'
+import { getPrices, pricingServices } from '@/lib/pricing'
 
 const pricingPlans = [
   {
-    name: 'Diagnoza startowa',
-    price: '250 zł',
+    service: 'diagnosis',
     duration: '45 minut',
     description: 'Kompleksowa ocena funkcjonalna i mapa priorytetów terapeutycznych.',
     features: [
@@ -17,8 +15,7 @@ const pricingPlans = [
     popular: true,
   },
   {
-    name: 'Sesja terapeutyczna',
-    price: '250 zł',
+    service: 'therapy',
     duration: '45 minut',
     description: 'Połączenie terapii manualnej, neuromobilizacji i treningu medycznego.',
     features: [
@@ -29,11 +26,13 @@ const pricingPlans = [
     ],
     popular: false,
   },
-]
+] as const
 
 const paymentOptions = ['Płatność gotówką', 'Karty płatnicze', 'Przelewy online', 'BLIK']
 
-export default function PricingSection() {
+export default async function PricingSection() {
+  const prices = await getPrices()
+
   return (
     <section
       id='pricing'
@@ -64,14 +63,14 @@ export default function PricingSection() {
         <div className='mx-auto mb-16 grid max-w-4xl grid-cols-1 gap-8 md:grid-cols-2'>
           {pricingPlans.map((plan) => (
             <div
-              key={plan.name}
+              key={plan.service}
               className={`relative overflow-hidden rounded-[2.5rem] border border-emerald-300/30 bg-[#052235]/85 p-10 shadow-[0_38px_90px_-45px_rgba(20,184,166,0.7)] transition duration-300 hover:-translate-y-1 hover:border-emerald-200/60 hover:bg-[#062b42]/90 ${
                 plan.popular ? 'md:scale-105' : ''
               }`}
             >
               <div className='mb-6 text-center'>
-                <h3 className='text-xl font-semibold text-slate-100'>{plan.name}</h3>
-                <div className='mt-2 text-4xl font-bold text-emerald-200'>{plan.price}</div>
+                <h3 className='text-xl font-semibold text-slate-100'>{pricingServices[plan.service]}</h3>
+                <div className='mt-2 text-4xl font-bold text-emerald-200'>{prices[plan.service]} zł</div>
                 <p className='text-xs uppercase tracking-[0.4em] text-slate-500'>{plan.duration}</p>
                 <p className='mt-4 text-sm text-slate-400'>{plan.description}</p>
               </div>
