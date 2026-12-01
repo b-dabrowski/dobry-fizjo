@@ -121,7 +121,7 @@ npm start
 
 Edit the two prices in `Cennik!B2:B3` as positive whole PLN amounts. Keep the cells formatted as plain integers so the published CSV contains digits only.
 
-Set `PRICING_SHEET_CSV_URL` in Vercel Preview and Production to the published CSV URL for the `Cennik` tab, with automatic republishing enabled in Google Sheets. After Google republishes, the site revalidates its cached prices after five minutes when someone visits. If the CSV is unavailable or invalid, both cards use 250 zł. To roll back, remove the variable and redeploy.
+Set `PRICING_SHEET_CSV_URL` in Vercel Preview and Production to the published CSV URL for the `Cennik` tab, with automatic republishing enabled in Google Sheets. The first visit after the five-minute cache window may still show the previous prices while the site refreshes in the background. After the refresh, subsequent visits see the new prices once Google has republished them. If the CSV is unavailable or invalid, both cards use 250 zł. To roll back, remove the variable and redeploy.
 
 Run the pricing tests with `node --experimental-strip-types --test tests/pricing.test.mjs` on Node.js 22.7 or newer.
 
